@@ -11,7 +11,7 @@ import { fadeUp, staggerContainer, defaultTransition, viewportOnce } from "@/lib
 
 const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID || "REPLACE_ME";
 const CALENDLY_LINK = "https://calendly.com/ranjitperumala/30min";
-const CONTACT_EMAIL = "hello@nmcragency.com";
+const CONTACT_EMAIL = "perumala@nmcragency.com";
 
 export function ContactCTA() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
