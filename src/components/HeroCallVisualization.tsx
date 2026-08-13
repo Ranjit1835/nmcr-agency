@@ -5,10 +5,10 @@ import { Phone, Calendar, CheckCircle2, MessageSquare } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const steps = [
-  { icon: Phone, label: "Incoming call...", color: "text-sky-500", bg: "bg-sky-50" },
-  { icon: MessageSquare, label: "AI answering call", color: "text-blue-500", bg: "bg-blue-50" },
-  { icon: Calendar, label: "Booking appointment", color: "text-amber-500", bg: "bg-amber-50" },
-  { icon: CheckCircle2, label: "Appointment booked!", color: "text-green-500", bg: "bg-green-50" },
+  { icon: Phone, label: "New lead enquiry...", color: "text-sky-500", bg: "bg-sky-50" },
+  { icon: MessageSquare, label: "AI qualifying buyer", color: "text-blue-500", bg: "bg-blue-50" },
+  { icon: Calendar, label: "Booking viewing", color: "text-amber-500", bg: "bg-amber-50" },
+  { icon: CheckCircle2, label: "Viewing booked!", color: "text-green-500", bg: "bg-green-50" },
 ];
 
 function WaveformBars() {
@@ -80,7 +80,7 @@ export function HeroCallVisualization() {
             </AnimatePresence>
           </div>
           <div>
-            <p className="text-xs text-gray-400 font-medium">NMCR AI Receptionist</p>
+            <p className="text-xs text-gray-400 font-medium">NMCR AI Property Consultant</p>
             <AnimatePresence mode="wait">
               <motion.p
                 key={step}
@@ -118,8 +118,8 @@ export function HeroCallVisualization() {
                 transition={{ duration: 0.3 }}
                 className="text-center"
               >
-                <p className="text-xs text-gray-500 mb-1">Tomorrow at 2:00 PM</p>
-                <p className="text-sm font-semibold text-gray-800">HVAC Repair - Smith Residence</p>
+                <p className="text-xs text-gray-500 mb-1">Saturday at 4:00 PM</p>
+                <p className="text-sm font-semibold text-gray-800">2-Bed Viewing · Dubai Marina</p>
               </motion.div>
             ) : (
               <motion.div
@@ -132,8 +132,8 @@ export function HeroCallVisualization() {
               >
                 <CheckCircle2 className="w-6 h-6 text-green-500" />
                 <div>
-                  <p className="text-sm font-bold text-green-700">Job secured!</p>
-                  <p className="text-xs text-gray-500">Customer confirmed via text</p>
+                  <p className="text-sm font-bold text-green-700">Viewing secured!</p>
+                  <p className="text-xs text-gray-500">Buyer confirmed via WhatsApp</p>
                 </div>
               </motion.div>
             )}

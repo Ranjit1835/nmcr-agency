@@ -9,26 +9,26 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "NMCR AI Agency | AI Receptionists for Home Services | Never Miss a Call",
+  title: "NMCR AI Agency | Bilingual AI Agents for Real Estate Brokers | UAE & GCC",
   description:
-    "Your AI receptionist answers every call 24/7, books appointments, and recovers lost revenue for HVAC, plumbing, electrical, and roofing businesses. Free missed-call audit.",
+    "Your AI agent answers every call and WhatsApp enquiry 24/7 in English & Arabic, qualifies buyers, and books viewings for real estate brokerages across the UAE, KSA and the GCC. Free lead-response audit.",
   keywords:
-    "AI receptionist, home services AI, HVAC answering service, plumbing AI, missed call recovery, AI voice agent, appointment booking AI",
+    "real estate AI Dubai, AI agent for brokers, Property Finder lead response, Bayut lead automation, bilingual AI receptionist UAE, WhatsApp lead qualification, real estate lead automation GCC",
   authors: [{ name: "NMCR AI Agency" }],
   openGraph: {
     type: "website",
     siteName: "NMCR AI Agency",
-    title: "NMCR AI Agency | AI Receptionists for Home Services",
+    title: "NMCR AI Agency | Bilingual AI Agents for Real Estate Brokers",
     description:
-      "Stop losing $3,500 jobs to voicemail. Your AI receptionist answers every call 24/7 and books the appointment before your competitor can.",
+      "Stop losing AED 40,000 commissions to slow replies. Your AI agent answers every call and WhatsApp lead 24/7 — in English & Arabic — and books the viewing before another broker can.",
     url: "https://nmcragency.com",
-    locale: "en_US",
+    locale: "en_AE",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NMCR AI Agency | AI Receptionists for Home Services",
+    title: "NMCR AI Agency | Bilingual AI Agents for Real Estate Brokers",
     description:
-      "Stop losing $3,500 jobs to voicemail. Your AI receptionist answers every call 24/7.",
+      "Stop losing commissions to slow replies. Your AI agent answers every call & WhatsApp lead 24/7 in English & Arabic.",
   },
   robots: "index, follow",
 };

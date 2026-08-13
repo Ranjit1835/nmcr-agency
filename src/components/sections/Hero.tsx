@@ -5,8 +5,7 @@ import { motion } from "framer-motion";
 import { fadeUp, defaultTransition } from "@/lib/motion";
 import { AuroraBackground } from "@/components/AuroraBackground";
 import { HeroCallVisualization } from "@/components/HeroCallVisualization";
-
-const CALENDLY_LINK = "https://calendly.com/ranjitperumala/30min";
+import { CALENDLY_LINK } from "@/lib/config";
 
 const heroStagger = {
   hidden: {},
@@ -33,7 +32,7 @@ export function Hero() {
           className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/70 backdrop-blur-sm border border-sky-100 shadow-sm"
         >
           <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-          <span className="text-sm font-medium text-sky-700">AI that answers your phone 24/7</span>
+          <span className="text-sm font-medium text-sky-700">Answers every lead 24/7 — English &amp; <span dir="rtl" lang="ar">العربية</span></span>
         </motion.div>
 
         <motion.h1
@@ -41,11 +40,11 @@ export function Hero() {
           transition={defaultTransition}
           className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-[1.1] tracking-tight mb-6"
         >
-          Every missed call is a{" "}
+          Every unanswered lead is a{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-600">
-            $3,500 job
+            AED 40,000 commission
           </span>{" "}
-          walking to your competitor
+          closing for another broker
         </motion.h1>
 
         <motion.p
@@ -53,9 +52,9 @@ export function Hero() {
           transition={defaultTransition}
           className="max-w-2xl mx-auto text-lg sm:text-xl text-gray-600 mb-10 leading-relaxed"
         >
-          Your AI receptionist answers every call, books the appointment, and texts back missed
-          callers — so you never lose another customer to voicemail. Built for HVAC, plumbing,
-          electrical, and roofing businesses.
+          Your AI agent answers every call and WhatsApp enquiry in seconds, qualifies the buyer,
+          and books the viewing on your calendar — so no Property Finder or Bayut lead ever goes
+          cold again. Built for real estate brokerages across the UAE, KSA &amp; the GCC.
         </motion.p>
 
         <motion.div
@@ -69,7 +68,7 @@ export function Hero() {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center h-13 px-8 rounded-lg text-base font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-200 hover:shadow-xl hover:shadow-orange-300 hover:-translate-y-0.5 transition-all duration-200"
           >
-            Book Your Free Missed-Call Audit
+            Book Your Free Lead-Response Audit
             <ArrowRight className="w-5 h-5 ml-2" />
           </a>
           <a
@@ -86,7 +85,7 @@ export function Hero() {
           transition={defaultTransition}
           className="mt-6 text-sm text-gray-400"
         >
-          Free audit. No contracts. No setup hassle.
+          Free audit. No contracts. Live in days.
         </motion.p>
 
         {/* Signature call visualization */}

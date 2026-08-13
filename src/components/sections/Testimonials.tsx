@@ -3,8 +3,8 @@
 import { Gift, Shield, Users, ArrowRight, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { fadeUp, staggerContainer, defaultTransition, viewportOnce } from "@/lib/motion";
+import { CALENDLY_LINK } from "@/lib/config";
 
-const CALENDLY_LINK = "https://calendly.com/ranjitperumala/30min";
 const SPOTS_REMAINING = 3;
 
 const benefits = [
@@ -13,7 +13,7 @@ const benefits = [
     iconBg: "bg-orange-50",
     iconColor: "text-orange-600",
     title: "Free setup",
-    subtitle: "$500 value, on us",
+    subtitle: "AED 2,500 value, on us",
   },
   {
     icon: Shield,
@@ -48,10 +48,10 @@ export function Testimonials() {
             <span className="text-sm font-medium text-orange-700">Limited Beta</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
-            Be one of our founding partners
+            Be one of our founding brokerages
           </h2>
           <p className="mt-3 text-gray-500 max-w-xl mx-auto">
-            We&apos;re selecting 5 home-services businesses for our exclusive beta launch.
+            We&apos;re selecting 5 UAE brokerages for our exclusive beta launch.
             Founding partners get priority support and locked-in pricing — forever.
           </p>
         </motion.div>

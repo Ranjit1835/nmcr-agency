@@ -1,17 +1,16 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Send, Calendar, Mail, CheckCircle2, Loader2 } from "lucide-react";
+import { Send, Calendar, Mail, MessageCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { fadeUp, staggerContainer, defaultTransition, viewportOnce } from "@/lib/motion";
+import { CALENDLY_LINK, CONTACT_EMAIL, WHATSAPP_LINK } from "@/lib/config";
 
 const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID || "REPLACE_ME";
-const CALENDLY_LINK = "https://calendly.com/ranjitperumala/30min";
-const CONTACT_EMAIL = "hello@nmcragency.com";
 
 export function ContactCTA() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -68,11 +67,11 @@ export function ContactCTA() {
           transition={defaultTransition}
         >
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
-            Ready to stop sending customers to voicemail?
+            Ready to stop losing leads to slow replies?
           </h2>
           <p className="mt-3 text-gray-500 max-w-xl mx-auto">
-            Book a free audit or drop us a message. We&apos;ll show you exactly how many calls
-            you&apos;re missing — and what that&apos;s costing you.
+            Book a free audit or drop us a message. We&apos;ll show you exactly how many leads
+            you&apos;re losing — and the commission that&apos;s costing you.
           </p>
         </motion.div>
 
@@ -118,17 +117,17 @@ export function ContactCTA() {
                     <Input
                       id="name"
                       name="name"
-                      placeholder="John Smith"
+                      placeholder="Ahmed Al Mansoori"
                       required
                       className="h-11"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="business">Business name</Label>
+                    <Label htmlFor="business">Brokerage name</Label>
                     <Input
                       id="business"
                       name="business"
-                      placeholder="Smith's HVAC"
+                      placeholder="Prime Properties LLC"
                       required
                       className="h-11"
                     />
@@ -141,7 +140,7 @@ export function ContactCTA() {
                       id="email"
                       name="email"
                       type="email"
-                      placeholder="john@smithshvac.com"
+                      placeholder="ahmed@primeproperties.ae"
                       required
                       className="h-11"
                     />
@@ -152,7 +151,7 @@ export function ContactCTA() {
                       id="phone"
                       name="phone"
                       type="tel"
-                      placeholder="(555) 123-4567"
+                      placeholder="+971 50 123 4567"
                       className="h-11"
                     />
                   </div>
@@ -162,7 +161,7 @@ export function ContactCTA() {
                   <Textarea
                     id="message"
                     name="message"
-                    placeholder="Tell us about your business and what you're looking for..."
+                    placeholder="Tell us about your brokerage and where leads are slipping..."
                     rows={4}
                   />
                 </div>
@@ -202,6 +201,25 @@ export function ContactCTA() {
             className="lg:col-span-2 space-y-6"
           >
             <a
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-4 p-5 rounded-2xl bg-gradient-to-br from-green-50 to-emerald-50 border border-green-100 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group"
+            >
+              <div className="w-11 h-11 rounded-xl bg-green-100 flex items-center justify-center flex-shrink-0">
+                <MessageCircle className="w-5 h-5 text-green-600" />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-gray-900 group-hover:text-green-700 transition-colors">
+                  Chat on WhatsApp
+                </p>
+                <p className="text-xs text-gray-500 mt-1">
+                  The fastest way to reach us. Instant reply, just like your buyers will get.
+                </p>
+              </div>
+            </a>
+
+            <a
               href={CALENDLY_LINK}
               target="_blank"
               rel="noopener noreferrer"
@@ -215,7 +233,7 @@ export function ContactCTA() {
                   Book a free call
                 </p>
                 <p className="text-xs text-gray-500 mt-1">
-                  15-minute missed-call audit. We&apos;ll show you the numbers.
+                  15-minute lead-response audit. We&apos;ll show you the numbers.
                 </p>
               </div>
             </a>
@@ -239,13 +257,16 @@ export function ContactCTA() {
               <p className="text-sm font-semibold text-green-800 mb-2">Our promise</p>
               <ul className="space-y-2 text-sm text-green-700">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" /> Free audit, no strings
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" /> Free audit, no obligation
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" /> No contracts — cancel anytime
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" /> Full English &amp; Arabic support
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" /> Results you can measure
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" /> Works with RERA-registered brokerages
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" /> No lock-in — cancel anytime
                 </li>
               </ul>
             </div>

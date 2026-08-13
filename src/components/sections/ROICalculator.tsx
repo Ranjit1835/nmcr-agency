@@ -5,17 +5,16 @@ import { Calculator, TrendingUp, ArrowRight } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { fadeUp, staggerContainer, defaultTransition, viewportOnce } from "@/lib/motion";
 import { useCountUp } from "@/hooks/useCountUp";
-
-const CALENDLY_LINK = "https://calendly.com/ranjitperumala/30min";
+import { CALENDLY_LINK } from "@/lib/config";
 
 export function ROICalculator() {
-  const [missedCalls, setMissedCalls] = useState(40);
-  const [avgJobValue, setAvgJobValue] = useState(1200);
-  const [closeRate, setCloseRate] = useState(30);
+  const [missedLeads, setMissedLeads] = useState(30);
+  const [avgCommission, setAvgCommission] = useState(40000);
+  const [conversionRate, setConversionRate] = useState(5);
   const resultRef = useRef(null);
   const resultInView = useInView(resultRef, { once: true, margin: "-60px" });
 
-  const recovered = Math.round(missedCalls * avgJobValue * (closeRate / 100));
+  const recovered = Math.round(missedLeads * avgCommission * (conversionRate / 100));
   const animatedRecovered = useCountUp(recovered, 800, resultInView);
 
   return (
@@ -54,30 +53,30 @@ export function ROICalculator() {
             className="bg-white/70 backdrop-blur-sm rounded-2xl border border-gray-100/60 shadow-sm p-6 sm:p-8 space-y-8"
           >
             <InputSlider
-              label="Missed calls per month"
-              value={missedCalls}
-              onChange={setMissedCalls}
+              label="Missed / slow leads per month"
+              value={missedLeads}
+              onChange={setMissedLeads}
               min={5}
               max={200}
               step={5}
-              suffix=" calls"
+              suffix=" leads"
             />
             <InputSlider
-              label="Average job value"
-              value={avgJobValue}
-              onChange={setAvgJobValue}
-              min={200}
-              max={10000}
-              step={100}
-              prefix="$"
+              label="Average commission per deal"
+              value={avgCommission}
+              onChange={setAvgCommission}
+              min={10000}
+              max={150000}
+              step={5000}
+              prefix="AED "
             />
             <InputSlider
-              label="Close rate"
-              value={closeRate}
-              onChange={setCloseRate}
-              min={10}
-              max={80}
-              step={5}
+              label="Lead-to-deal conversion rate"
+              value={conversionRate}
+              onChange={setConversionRate}
+              min={1}
+              max={30}
+              step={1}
               suffix="%"
             />
           </motion.div>
@@ -90,13 +89,13 @@ export function ROICalculator() {
           >
             <TrendingUp className="w-10 h-10 text-green-500 mb-4" />
             <p className="text-sm font-semibold text-green-700 uppercase tracking-wide mb-2">
-              Estimated monthly recovered revenue
+              Estimated monthly recovered commission
             </p>
-            <p className="text-5xl sm:text-6xl font-extrabold text-green-700 mb-3">
-              ${animatedRecovered.toLocaleString()}
+            <p className="text-4xl sm:text-5xl font-extrabold text-green-700 mb-3">
+              AED {animatedRecovered.toLocaleString()}
             </p>
             <p className="text-sm text-gray-600 mb-6 max-w-xs">
-              ...vs. a fraction of that in monthly cost for your AI receptionist.
+              ...vs. a fraction of that in monthly cost for your AI agent.
             </p>
             <a
               href={CALENDLY_LINK}
