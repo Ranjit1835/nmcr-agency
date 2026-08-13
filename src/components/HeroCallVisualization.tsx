@@ -3,13 +3,31 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Calendar, CheckCircle2, MessageSquare } from "lucide-react";
 import { useState, useEffect } from "react";
+import { useLang } from "@/lib/i18n";
 
 const steps = [
-  { icon: Phone, label: "New lead enquiry...", color: "text-sky-500", bg: "bg-sky-50" },
-  { icon: MessageSquare, label: "AI qualifying buyer", color: "text-blue-500", bg: "bg-blue-50" },
-  { icon: Calendar, label: "Booking viewing", color: "text-amber-500", bg: "bg-amber-50" },
-  { icon: CheckCircle2, label: "Viewing booked!", color: "text-green-500", bg: "bg-green-50" },
+  { icon: Phone, label: { en: "New lead enquiry...", ar: "استفسار عميل جديد..." }, color: "text-sky-500", bg: "bg-sky-50" },
+  { icon: MessageSquare, label: { en: "AI qualifying buyer", ar: "الذكاء الاصطناعي يؤهّل المشتري" }, color: "text-blue-500", bg: "bg-blue-50" },
+  { icon: Calendar, label: { en: "Booking viewing", ar: "حجز معاينة" }, color: "text-amber-500", bg: "bg-amber-50" },
+  { icon: CheckCircle2, label: { en: "Viewing booked!", ar: "تم حجز المعاينة!" }, color: "text-green-500", bg: "bg-green-50" },
 ];
+
+const copy = {
+  en: {
+    consultant: "NMCR AI Property Consultant",
+    when: "Saturday at 4:00 PM",
+    listing: "2-Bed Viewing · Dubai Marina",
+    secured: "Viewing secured!",
+    confirmed: "Buyer confirmed via WhatsApp",
+  },
+  ar: {
+    consultant: "مستشار NMCR العقاري الذكي",
+    when: "السبت الساعة 4:00 مساءً",
+    listing: "معاينة شقة بغرفتين · دبي مارينا",
+    secured: "تم تأكيد المعاينة!",
+    confirmed: "أكّد المشتري عبر واتساب",
+  },
+};
 
 function WaveformBars() {
   return (
@@ -33,6 +51,8 @@ function WaveformBars() {
 }
 
 export function HeroCallVisualization() {
+  const { lang } = useLang();
+  const t = copy[lang];
   const [step, setStep] = useState(0);
 
   useEffect(() => {
@@ -55,7 +75,7 @@ export function HeroCallVisualization() {
       {/* Phone mockup */}
       <div className="relative glass-card rounded-3xl p-6 shadow-xl shadow-sky-100/50">
         {/* Pulse rings behind phone icon */}
-        <div className="absolute top-6 left-6">
+        <div className="absolute top-6 start-6">
           {step === 0 && (
             <>
               <div className="absolute inset-0 w-10 h-10 rounded-full bg-sky-400/20 animate-call-ring" />
@@ -80,7 +100,7 @@ export function HeroCallVisualization() {
             </AnimatePresence>
           </div>
           <div>
-            <p className="text-xs text-gray-400 font-medium">NMCR AI Property Consultant</p>
+            <p className="text-xs text-gray-400 font-medium">{t.consultant}</p>
             <AnimatePresence mode="wait">
               <motion.p
                 key={step}
@@ -90,7 +110,7 @@ export function HeroCallVisualization() {
                 transition={{ duration: 0.25 }}
                 className={`text-sm font-bold ${current.color}`}
               >
-                {current.label}
+                {current.label[lang]}
               </motion.p>
             </AnimatePresence>
           </div>
@@ -118,8 +138,8 @@ export function HeroCallVisualization() {
                 transition={{ duration: 0.3 }}
                 className="text-center"
               >
-                <p className="text-xs text-gray-500 mb-1">Saturday at 4:00 PM</p>
-                <p className="text-sm font-semibold text-gray-800">2-Bed Viewing · Dubai Marina</p>
+                <p className="text-xs text-gray-500 mb-1">{t.when}</p>
+                <p className="text-sm font-semibold text-gray-800">{t.listing}</p>
               </motion.div>
             ) : (
               <motion.div
@@ -132,8 +152,8 @@ export function HeroCallVisualization() {
               >
                 <CheckCircle2 className="w-6 h-6 text-green-500" />
                 <div>
-                  <p className="text-sm font-bold text-green-700">Viewing secured!</p>
-                  <p className="text-xs text-gray-500">Buyer confirmed via WhatsApp</p>
+                  <p className="text-sm font-bold text-green-700">{t.secured}</p>
+                  <p className="text-xs text-gray-500">{t.confirmed}</p>
                 </div>
               </motion.div>
             )}

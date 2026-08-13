@@ -6,6 +6,7 @@ import { TrustBar } from "@/components/sections/TrustBar";
 import { ProblemStats } from "@/components/sections/ProblemStats";
 import { ROICalculator } from "@/components/sections/ROICalculator";
 import { Services } from "@/components/sections/Services";
+import { Listings } from "@/components/sections/Listings";
 import { Proof } from "@/components/sections/Proof";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { LiveDemo } from "@/components/sections/LiveDemo";
@@ -24,6 +25,7 @@ export default function Home() {
         <ProblemStats />
         <ROICalculator />
         <Services />
+        <Listings />
         <Proof />
         <HowItWorks />
         <LiveDemo />

@@ -1,23 +1,27 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Phone } from "lucide-react";
+import { Phone, Languages } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { CALENDLY_LINK } from "@/lib/config";
+import { useLang } from "@/lib/i18n";
 
 const navLinks = [
-  { label: "Services", href: "#services" },
-  { label: "Calculator", href: "#calculator" },
-  { label: "Our Work", href: "#proof" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Live Demo", href: "#demo" },
-  { label: "Contact", href: "#contact" },
+  { label: { en: "Services", ar: "الخدمات" }, href: "#services" },
+  { label: { en: "Listings", ar: "العقارات" }, href: "#listings" },
+  { label: { en: "Calculator", ar: "الحاسبة" }, href: "#calculator" },
+  { label: { en: "How It Works", ar: "كيف يعمل" }, href: "#how-it-works" },
+  { label: { en: "Live Demo", ar: "تجربة حية" }, href: "#demo" },
+  { label: { en: "Contact", ar: "تواصل" }, href: "#contact" },
 ];
+
+const CTA_LABEL = { en: "Free Lead Audit", ar: "تدقيق مجاني" };
 
 const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
 
 export function Navbar() {
+  const { lang, toggle } = useLang();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -124,7 +128,7 @@ export function Navbar() {
                     : "text-gray-600 hover:text-gray-900"
                 )}
               >
-                {link.label}
+                {link.label[lang]}
                 {/* Animated underline */}
                 <span
                   className={cn(
@@ -139,6 +143,18 @@ export function Navbar() {
           </div>
 
           <div className="hidden md:flex items-center gap-3">
+            <button
+              onClick={toggle}
+              aria-label={lang === "en" ? "التبديل إلى العربية" : "Switch to English"}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-lg px-3 text-sm font-semibold cursor-pointer",
+                "text-gray-600 border border-gray-200 bg-white/60 hover:bg-white hover:text-gray-900 transition-all duration-200",
+                scrolled ? "h-8" : "h-9"
+              )}
+            >
+              <Languages className="w-4 h-4" />
+              {lang === "en" ? "العربية" : "EN"}
+            </button>
             <a
               href={CALENDLY_LINK}
               target="_blank"
@@ -149,7 +165,7 @@ export function Navbar() {
                 scrolled ? "h-8" : "h-9"
               )}
             >
-              Free Lead Audit
+              {CTA_LABEL[lang]}
             </a>
           </div>
 
@@ -207,9 +223,19 @@ export function Navbar() {
                   )}
                   onClick={(e: React.MouseEvent<HTMLAnchorElement>) => handleNavClick(e, link.href)}
                 >
-                  {link.label}
+                  {link.label[lang]}
                 </motion.a>
               ))}
+              <motion.button
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.22, duration: 0.25 }}
+                onClick={toggle}
+                className="flex items-center justify-center gap-2 w-full mt-3 rounded-lg px-5 py-2.5 text-sm font-semibold text-gray-700 border border-gray-200 bg-white hover:bg-gray-50 transition-all cursor-pointer"
+              >
+                <Languages className="w-4 h-4" />
+                {lang === "en" ? "العربية" : "English"}
+              </motion.button>
               <motion.a
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -219,7 +245,7 @@ export function Navbar() {
                 rel="noopener noreferrer"
                 className="block w-full mt-3 text-center rounded-lg px-5 py-2.5 text-sm font-semibold bg-orange-500 hover:bg-orange-600 text-white shadow-md shadow-orange-200 transition-all"
               >
-                Free Lead Audit
+                {CTA_LABEL[lang]}
               </motion.a>
             </div>
           </motion.div>
