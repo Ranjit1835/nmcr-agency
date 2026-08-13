@@ -9,10 +9,82 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { fadeUp, staggerContainer, defaultTransition, viewportOnce } from "@/lib/motion";
 import { CALENDLY_LINK, CONTACT_EMAIL, WHATSAPP_LINK } from "@/lib/config";
+import { useLang } from "@/lib/i18n";
 
 const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID || "REPLACE_ME";
 
+const copy = {
+  en: {
+    h2: "Ready to stop losing leads to slow replies?",
+    p: "Book a free audit or drop us a message. We'll show you exactly how many leads you're losing — and the commission that's costing you.",
+    name: "Your name",
+    namePh: "Ahmed Al Mansoori",
+    business: "Brokerage name",
+    businessPh: "Prime Properties LLC",
+    email: "Email",
+    emailPh: "ahmed@primeproperties.ae",
+    phone: "Phone",
+    phonePh: "+971 50 123 4567",
+    help: "How can we help?",
+    helpPh: "Tell us about your brokerage and where leads are slipping...",
+    send: "Send Message",
+    sending: "Sending...",
+    sentTitle: "Message received!",
+    sentBodyPre: "We'll get back to you within 24 hours. In the meantime, you can ",
+    sentBodyLink: "book a call directly",
+    errorPre: "Something went wrong. Please ",
+    errorLink: `email us directly at ${CONTACT_EMAIL}`,
+    waTitle: "Chat on WhatsApp",
+    waSub: "The fastest way to reach us. Instant reply, just like your buyers will get.",
+    bookTitle: "Book a free call",
+    bookSub: "15-minute lead-response audit. We'll show you the numbers.",
+    emailTitle: "Email us",
+    promise: "Our promise",
+    promiseItems: [
+      "Free audit, no obligation",
+      "Full English & Arabic support",
+      "Works with RERA-registered brokerages",
+      "No lock-in — cancel anytime",
+    ],
+  },
+  ar: {
+    h2: "جاهز لتتوقّف عن خسارة العملاء بسبب بطء الردّ؟",
+    p: "احجز تدقيقًا مجانيًا أو أرسل لنا رسالة. سنريك بالضبط كم عميلًا تخسره — والعمولة التي يكلّفك ذلك.",
+    name: "اسمك",
+    namePh: "أحمد المنصوري",
+    business: "اسم المكتب",
+    businessPh: "برايم بروبرتيز ذ.م.م",
+    email: "البريد الإلكتروني",
+    emailPh: "ahmed@primeproperties.ae",
+    phone: "الهاتف",
+    phonePh: "+971 50 123 4567",
+    help: "كيف يمكننا مساعدتك؟",
+    helpPh: "أخبرنا عن مكتبك وأين يضيع العملاء...",
+    send: "إرسال الرسالة",
+    sending: "جارٍ الإرسال...",
+    sentTitle: "تم استلام رسالتك!",
+    sentBodyPre: "سنعاود التواصل خلال 24 ساعة. في هذه الأثناء، يمكنك ",
+    sentBodyLink: "حجز مكالمة مباشرة",
+    errorPre: "حدث خطأ ما. يرجى ",
+    errorLink: `مراسلتنا مباشرة على ${CONTACT_EMAIL}`,
+    waTitle: "تواصل عبر واتساب",
+    waSub: "أسرع وسيلة للوصول إلينا. ردّ فوري، تمامًا كما سيحصل عملاؤك.",
+    bookTitle: "احجز مكالمة مجانية",
+    bookSub: "تدقيق استجابة العملاء خلال 15 دقيقة. سنريك الأرقام.",
+    emailTitle: "راسلنا",
+    promise: "وعدنا",
+    promiseItems: [
+      "تدقيق مجاني، دون التزام",
+      "دعم كامل بالعربية والإنجليزية",
+      "يعمل مع مكاتب مسجّلة لدى RERA",
+      "بدون التزام — ألغِ في أي وقت",
+    ],
+  },
+};
+
 export function ContactCTA() {
+  const { lang } = useLang();
+  const t = copy[lang];
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -66,13 +138,8 @@ export function ContactCTA() {
           viewport={viewportOnce}
           transition={defaultTransition}
         >
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
-            Ready to stop losing leads to slow replies?
-          </h2>
-          <p className="mt-3 text-gray-500 max-w-xl mx-auto">
-            Book a free audit or drop us a message. We&apos;ll show you exactly how many leads
-            you&apos;re losing — and the commission that&apos;s costing you.
-          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">{t.h2}</h2>
+          <p className="mt-3 text-gray-500 max-w-xl mx-auto">{t.p}</p>
         </motion.div>
 
         <motion.div
@@ -95,16 +162,16 @@ export function ContactCTA() {
                 className="flex flex-col items-center justify-center py-12 text-center"
               >
                 <CheckCircle2 className="w-12 h-12 text-green-500 mb-4" />
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Message received!</h3>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{t.sentTitle}</h3>
                 <p className="text-sm text-gray-500">
-                  We&apos;ll get back to you within 24 hours. In the meantime, you can{" "}
+                  {t.sentBodyPre}
                   <a
                     href={CALENDLY_LINK}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sky-600 font-medium underline"
                   >
-                    book a call directly
+                    {t.sentBodyLink}
                   </a>
                   .
                 </p>
@@ -113,57 +180,27 @@ export function ContactCTA() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="name">Your name</Label>
-                    <Input
-                      id="name"
-                      name="name"
-                      placeholder="Ahmed Al Mansoori"
-                      required
-                      className="h-11"
-                    />
+                    <Label htmlFor="name">{t.name}</Label>
+                    <Input id="name" name="name" placeholder={t.namePh} required className="h-11" />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="business">Brokerage name</Label>
-                    <Input
-                      id="business"
-                      name="business"
-                      placeholder="Prime Properties LLC"
-                      required
-                      className="h-11"
-                    />
+                    <Label htmlFor="business">{t.business}</Label>
+                    <Input id="business" name="business" placeholder={t.businessPh} required className="h-11" />
                   </div>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      placeholder="ahmed@primeproperties.ae"
-                      required
-                      className="h-11"
-                    />
+                    <Label htmlFor="email">{t.email}</Label>
+                    <Input id="email" name="email" type="email" placeholder={t.emailPh} required className="h-11" />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="phone">Phone</Label>
-                    <Input
-                      id="phone"
-                      name="phone"
-                      type="tel"
-                      placeholder="+971 50 123 4567"
-                      className="h-11"
-                    />
+                    <Label htmlFor="phone">{t.phone}</Label>
+                    <Input id="phone" name="phone" type="tel" placeholder={t.phonePh} className="h-11" />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="message">How can we help?</Label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    placeholder="Tell us about your brokerage and where leads are slipping..."
-                    rows={4}
-                  />
+                  <Label htmlFor="message">{t.help}</Label>
+                  <Textarea id="message" name="message" placeholder={t.helpPh} rows={4} />
                 </div>
                 <Button
                   type="submit"
@@ -173,21 +210,21 @@ export function ContactCTA() {
                 >
                   {status === "sending" ? (
                     <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Sending...
+                      <Loader2 className="w-4 h-4 me-2 animate-spin" />
+                      {t.sending}
                     </>
                   ) : (
                     <>
-                      <Send className="w-4 h-4 mr-2" />
-                      Send Message
+                      <Send className="w-4 h-4 me-2 rtl:rotate-180" />
+                      {t.send}
                     </>
                   )}
                 </Button>
                 {status === "error" && (
                   <p className="text-sm text-red-500 text-center">
-                    Something went wrong. Please{" "}
+                    {t.errorPre}
                     <a href={`mailto:${CONTACT_EMAIL}`} className="underline font-medium">
-                      email us directly at {CONTACT_EMAIL}
+                      {t.errorLink}
                     </a>
                   </p>
                 )}
@@ -211,11 +248,9 @@ export function ContactCTA() {
               </div>
               <div>
                 <p className="text-sm font-bold text-gray-900 group-hover:text-green-700 transition-colors">
-                  Chat on WhatsApp
+                  {t.waTitle}
                 </p>
-                <p className="text-xs text-gray-500 mt-1">
-                  The fastest way to reach us. Instant reply, just like your buyers will get.
-                </p>
+                <p className="text-xs text-gray-500 mt-1">{t.waSub}</p>
               </div>
             </a>
 
@@ -230,11 +265,9 @@ export function ContactCTA() {
               </div>
               <div>
                 <p className="text-sm font-bold text-gray-900 group-hover:text-sky-700 transition-colors">
-                  Book a free call
+                  {t.bookTitle}
                 </p>
-                <p className="text-xs text-gray-500 mt-1">
-                  15-minute lead-response audit. We&apos;ll show you the numbers.
-                </p>
+                <p className="text-xs text-gray-500 mt-1">{t.bookSub}</p>
               </div>
             </a>
 
@@ -243,31 +276,21 @@ export function ContactCTA() {
                 <Mail className="w-5 h-5 text-gray-500" />
               </div>
               <div>
-                <p className="text-sm font-bold text-gray-900">Email us</p>
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-sm text-sky-600 hover:underline"
-                >
+                <p className="text-sm font-bold text-gray-900">{t.emailTitle}</p>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm text-sky-600 hover:underline">
                   {CONTACT_EMAIL}
                 </a>
               </div>
             </div>
 
             <div className="p-5 rounded-2xl bg-green-50/50 border border-green-100">
-              <p className="text-sm font-semibold text-green-800 mb-2">Our promise</p>
+              <p className="text-sm font-semibold text-green-800 mb-2">{t.promise}</p>
               <ul className="space-y-2 text-sm text-green-700">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" /> Free audit, no obligation
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" /> Full English &amp; Arabic support
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" /> Works with RERA-registered brokerages
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" /> No lock-in — cancel anytime
-                </li>
+                {t.promiseItems.map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 flex-shrink-0" /> {item}
+                  </li>
+                ))}
               </ul>
             </div>
           </motion.div>

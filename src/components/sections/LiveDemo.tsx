@@ -5,6 +5,7 @@ import { Phone, PhoneOff, Mic, MicOff, Headphones, ArrowRight } from "lucide-rea
 import { motion, AnimatePresence } from "framer-motion";
 import { fadeUp, defaultTransition, viewportOnce } from "@/lib/motion";
 import { CALENDLY_LINK } from "@/lib/config";
+import { useLang } from "@/lib/i18n";
 
 const VAPI_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY || "";
 const VAPI_ASSISTANT_ID = process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID || "";
@@ -69,9 +70,58 @@ This is a DEMO for NMCR AI agency's website visitors. Make the experience impres
   },
 };
 
+const ui = {
+  en: {
+    h2: "Experience it yourself",
+    subLive: "Talk to our bilingual AI property consultant right now — no signup, no commitment.",
+    subFallback: "Hear how our AI handles a real buyer enquiry — no signup, no commitment.",
+    trySaying: "Try saying",
+    chips: [
+      "I'm looking for a 2-bed in Dubai Marina",
+      "Show me off-plan in Business Bay",
+      "What's your budget for a good ROI?",
+      "Can I book a viewing this weekend?",
+    ],
+    idleTitle: "Talk to our AI property consultant — live",
+    idleSub: "She'll answer like a real bilingual consultant for a Dubai brokerage",
+    talk: "Talk to Layla",
+    connecting: "Connecting to Layla...",
+    inProgress: "Call in progress",
+    ended: "Call ended — thanks for trying!",
+    cancel: "Cancel",
+    fbTitle: "Hear our AI answer a live buyer enquiry in your meeting",
+    fbSub: "Book a free 15-minute call and we'll demo the bilingual AI consultant live — you'll hear exactly how it sounds to your buyers.",
+    fbCta: "Book a Live Demo",
+  },
+  ar: {
+    h2: "جرّبه بنفسك",
+    subLive: "تحدّث مع مستشارنا العقاري الذكي بلغتين الآن — دون تسجيل، دون التزام.",
+    subFallback: "استمع كيف يتعامل الذكاء الاصطناعي مع استفسار مشترٍ حقيقي — دون تسجيل، دون التزام.",
+    trySaying: "جرّب أن تقول",
+    chips: [
+      "أبحث عن شقة بغرفتين في دبي مارينا",
+      "أرني مشاريع على الخارطة في الخليج التجاري",
+      "ما الميزانية المناسبة لعائد جيد؟",
+      "هل يمكنني حجز معاينة نهاية الأسبوع؟",
+    ],
+    idleTitle: "تحدّث مع مستشارنا العقاري الذكي — مباشرة",
+    idleSub: "ستردّ مثل مستشارة حقيقية بلغتين لمكتب عقاري في دبي",
+    talk: "تحدّث مع ليلى",
+    connecting: "جارٍ الاتصال بليلى...",
+    inProgress: "المكالمة جارية",
+    ended: "انتهت المكالمة — شكرًا لتجربتك!",
+    cancel: "إلغاء",
+    fbTitle: "استمع إلى ذكائنا الاصطناعي يردّ على استفسار مشترٍ مباشرة في اجتماعك",
+    fbSub: "احجز مكالمة مجانية مدتها 15 دقيقة وسنعرض المستشار الذكي بلغتين مباشرة — ستسمع تمامًا كيف يبدو لمشتريك.",
+    fbCta: "احجز عرضًا مباشرًا",
+  },
+};
+
 type CallStatus = "idle" | "connecting" | "active" | "ended";
 
 export function LiveDemo() {
+  const { lang } = useLang();
+  const t = ui[lang];
   const [callStatus, setCallStatus] = useState<CallStatus>("idle");
   const [isMuted, setIsMuted] = useState(false);
   const [duration, setDuration] = useState(0);
@@ -161,13 +211,9 @@ export function LiveDemo() {
           viewport={viewportOnce}
           transition={defaultTransition}
         >
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
-            Experience it yourself
-          </h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">{t.h2}</h2>
           <p className="mt-3 text-gray-500 max-w-xl mx-auto">
-            {showVoiceWidget
-              ? "Talk to our bilingual AI property consultant right now — no signup, no commitment."
-              : "Hear how our AI handles a real buyer enquiry — no signup, no commitment."}
+            {showVoiceWidget ? t.subLive : t.subFallback}
           </p>
         </motion.div>
 
@@ -205,15 +251,10 @@ export function LiveDemo() {
             transition={{ ...defaultTransition, delay: 0.2 }}
           >
             <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
-              Try saying
+              {t.trySaying}
             </p>
             <div className="flex flex-wrap justify-center gap-2">
-              {[
-                "I'm looking for a 2-bed in Dubai Marina",
-                "Show me off-plan in Business Bay",
-                "What's your budget for a good ROI?",
-                "Can I book a viewing this weekend?",
-              ].map((s) => (
+              {t.chips.map((s) => (
                 <span
                   key={s}
                   className="text-xs bg-sky-50 text-sky-700 px-3 py-1.5 rounded-full border border-sky-100"
@@ -246,6 +287,8 @@ function VoiceWidget({
   onToggleMute: () => void;
   formatTime: (s: number) => string;
 }) {
+  const { lang } = useLang();
+  const t = ui[lang];
   return (
     <div className="flex flex-col items-center">
       {/* Animated orb */}
@@ -314,7 +357,7 @@ function VoiceWidget({
             exit={{ opacity: 0, y: -8 }}
             className="mb-4 text-center"
           >
-            <p className="text-sm font-bold text-green-600">Call in progress</p>
+            <p className="text-sm font-bold text-green-600">{t.inProgress}</p>
             <p className="text-2xl font-mono font-bold text-gray-900 mt-1">
               {formatTime(duration)}
             </p>
@@ -328,7 +371,7 @@ function VoiceWidget({
             exit={{ opacity: 0 }}
             className="mb-4 text-sm font-semibold text-orange-600"
           >
-            Connecting to Layla...
+            {t.connecting}
           </motion.p>
         )}
         {callStatus === "ended" && (
@@ -339,7 +382,7 @@ function VoiceWidget({
             exit={{ opacity: 0 }}
             className="mb-4 text-sm font-semibold text-gray-500"
           >
-            Call ended — thanks for trying!
+            {t.ended}
           </motion.p>
         )}
         {callStatus === "idle" && (
@@ -350,12 +393,8 @@ function VoiceWidget({
             exit={{ opacity: 0 }}
             className="mb-4 text-center"
           >
-            <p className="text-lg font-bold text-gray-900">
-              Talk to our AI property consultant — live
-            </p>
-            <p className="text-sm text-gray-500 mt-1">
-              She&apos;ll answer like a real bilingual consultant for a Dubai brokerage
-            </p>
+            <p className="text-lg font-bold text-gray-900">{t.idleTitle}</p>
+            <p className="text-sm text-gray-500 mt-1">{t.idleSub}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -367,8 +406,8 @@ function VoiceWidget({
             onClick={onStart}
             className="inline-flex items-center justify-center h-12 px-8 rounded-full text-sm font-bold bg-sky-500 hover:bg-sky-600 text-white shadow-lg shadow-sky-200 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
           >
-            <Phone className="w-4 h-4 mr-2" />
-            Talk to Layla
+            <Phone className="w-4 h-4 me-2" />
+            {t.talk}
           </button>
         )}
 
@@ -400,7 +439,7 @@ function VoiceWidget({
             onClick={onEnd}
             className="inline-flex items-center justify-center h-10 px-6 rounded-full text-sm font-medium bg-gray-200 hover:bg-gray-300 text-gray-700 transition-all cursor-pointer"
           >
-            Cancel
+            {t.cancel}
           </button>
         )}
       </div>
@@ -409,27 +448,24 @@ function VoiceWidget({
 }
 
 function FallbackCTA() {
+  const { lang } = useLang();
+  const t = ui[lang];
   return (
     <>
       <div className="w-16 h-16 rounded-2xl bg-sky-50 flex items-center justify-center mx-auto mb-6">
         <Headphones className="w-8 h-8 text-sky-600" />
       </div>
-      <p className="text-lg font-bold text-gray-900 mb-2">
-        Hear our AI answer a live buyer enquiry in your meeting
-      </p>
-      <p className="text-sm text-gray-500 mb-6 max-w-md mx-auto">
-        Book a free 15-minute call and we&apos;ll demo the bilingual AI consultant live —
-        you&apos;ll hear exactly how it sounds to your buyers.
-      </p>
+      <p className="text-lg font-bold text-gray-900 mb-2">{t.fbTitle}</p>
+      <p className="text-sm text-gray-500 mb-6 max-w-md mx-auto">{t.fbSub}</p>
       <a
         href={CALENDLY_LINK}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center justify-center h-12 px-6 rounded-lg text-sm font-bold bg-sky-500 hover:bg-sky-600 text-white shadow-md shadow-sky-200 hover:-translate-y-0.5 transition-all duration-200"
       >
-        <Phone className="w-4 h-4 mr-2" />
-        Book a Live Demo
-        <ArrowRight className="w-4 h-4 ml-2" />
+        <Phone className="w-4 h-4 me-2" />
+        {t.fbCta}
+        <ArrowRight className="w-4 h-4 ms-2 rtl:rotate-180" />
       </a>
     </>
   );

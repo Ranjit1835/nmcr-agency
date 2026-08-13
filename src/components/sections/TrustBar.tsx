@@ -3,18 +3,21 @@
 import { MapPin, ShieldCheck, Languages, MessageCircle, FileCheck } from "lucide-react";
 import { motion } from "framer-motion";
 import { fadeUp, staggerContainer, defaultTransition, viewportOnce } from "@/lib/motion";
+import { useLang } from "@/lib/i18n";
 
 // Trust signals tuned to GCC buyer psychology: local presence, RERA credibility,
 // Arabic as a trust layer, WhatsApp-first contact, and no-lock-in reassurance.
 const signals = [
-  { icon: MapPin, label: "Built for UAE & GCC brokerages" },
-  { icon: ShieldCheck, label: "Works alongside RERA-registered agents" },
-  { icon: Languages, label: "English & العربية", accent: true },
-  { icon: MessageCircle, label: "Replies on WhatsApp in seconds" },
-  { icon: FileCheck, label: "No lock-in contract" },
+  { icon: MapPin, label: { en: "Built for UAE & GCC brokerages", ar: "مصمّم لمكاتب الإمارات والخليج" } },
+  { icon: ShieldCheck, label: { en: "Works alongside RERA-registered agents", ar: "يعمل مع وكلاء مسجّلين لدى RERA" } },
+  { icon: Languages, label: { en: "English & العربية", ar: "بالعربية والإنجليزية" }, accent: true },
+  { icon: MessageCircle, label: { en: "Replies on WhatsApp in seconds", ar: "يردّ عبر واتساب خلال ثوانٍ" } },
+  { icon: FileCheck, label: { en: "No lock-in contract", ar: "بدون عقود ملزمة" } },
 ];
 
 export function TrustBar() {
+  const { lang } = useLang();
+
   return (
     <section className="bg-gradient-to-b from-white to-amber-50/30 border-y border-amber-100/50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -27,7 +30,7 @@ export function TrustBar() {
         >
           {signals.map((s) => (
             <motion.li
-              key={s.label}
+              key={s.label.en}
               variants={fadeUp}
               transition={defaultTransition}
               className="flex items-center gap-2"
@@ -42,7 +45,7 @@ export function TrustBar() {
                   s.accent ? "text-amber-700" : "text-gray-600"
                 }`}
               >
-                {s.label}
+                {s.label[lang]}
               </span>
             </motion.li>
           ))}
