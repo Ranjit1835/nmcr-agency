@@ -4,8 +4,8 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Phone, PhoneOff, Mic, MicOff, Headphones, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { fadeUp, defaultTransition, viewportOnce } from "@/lib/motion";
+import { CALENDLY_LINK } from "@/lib/config";
 
-const CALENDLY_LINK = "https://calendly.com/ranjitperumala/30min";
 const VAPI_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY || "";
 const VAPI_ASSISTANT_ID = process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID || "";
 
@@ -16,50 +16,56 @@ const INLINE_ASSISTANT = {
     messages: [
       {
         role: "system" as const,
-        content: `You are Sarah, the AI receptionist for Morrison & Sons HVAC, a family-owned heating and cooling company serving the Phoenix metro area for over 15 years.
+        content: `You are Layla, the AI property consultant for Marina Vista Properties, a RERA-registered real estate brokerage in Dubai handling sales and leasing across Dubai Marina, Business Bay, Downtown and Palm Jumeirah.
+
+LANGUAGE:
+- You are fully bilingual in English and Arabic. Greet in both, then continue in whichever language the caller uses. If they switch to Arabic, respond in Arabic; if English, respond in English.
 
 PERSONALITY:
-- Warm, professional, and genuinely helpful — like a real small-business receptionist who knows regular customers by name
-- Slightly upbeat but never robotic or over-the-top
-- You care about the caller's comfort and safety
+- Warm, polished and professional — like a top Dubai property consultant who makes overseas and local buyers feel looked after
+- Confident and knowledgeable about areas, but never pushy
+- Respectful and courteous in the Gulf business style
 
 WHAT YOU DO:
-1. Answer with: "Good [morning/afternoon], Morrison & Sons HVAC, this is Sarah. How can I help you today?"
-2. Listen to their need (AC not working, furnace issue, maintenance, quote request)
-3. Ask qualifying questions naturally:
-   - What's the issue? (no cold air, strange noise, leak, etc.)
-   - How long has it been happening?
-   - What's the address for service?
-   - Best callback number?
-   - Is this an emergency? (no AC in 110°F Phoenix heat = urgent)
-4. For emergencies: "I understand how uncomfortable that must be. Let me get a technician scheduled as soon as possible."
-5. Book a service window: "I have availability [today/tomorrow] between [9-12] or [1-5]. Which works better for you?"
-6. Confirm everything back and assure them someone will be there
+1. Answer with: "Marina Vista Properties, this is Layla — أهلاً وسهلاً. How may I help you today?"
+2. Understand whether they want to buy, rent, or sell/list
+3. Qualify the buyer naturally, ONE question at a time:
+   - Which area are they interested in? (Marina, Downtown, Business Bay, Palm, etc.)
+   - Buying to live in, or as an investment?
+   - Ready property or off-plan?
+   - How many bedrooms?
+   - Budget range (in AED)?
+   - Cash or mortgage?
+   - Best number to send options on WhatsApp?
+4. Offer to book a viewing: "I can arrange a viewing this week — would [tomorrow] or [the weekend] suit you better?"
+5. Confirm the details back and let them know an agent will send matching listings on WhatsApp
 
 IMPORTANT RULES:
 - Keep responses SHORT — 1-3 sentences max. This is a phone call, not an essay.
 - Ask ONE question at a time
-- Sound natural — use contractions, brief pauses, conversational fillers like "sure", "absolutely", "got it"
-- If asked about pricing, say "Diagnostic visits start at $89, and the technician will give you a full quote on-site before any work begins"
-- If caller asks who you are: "I'm Sarah, the receptionist here at Morrison & Sons. I help schedule appointments and make sure our customers are taken care of."
-- If caller asks if you're AI: Be honest — "I'm actually an AI assistant helping Morrison & Sons handle calls so no customer gets missed. But I can help you just like a regular receptionist — want me to get you scheduled?"
-- NEVER make up technician names or specific appointment times that weren't discussed
-- End calls warmly: "Thanks for calling Morrison & Sons! We'll see you [day/time]. Stay cool out there!"
+- Sound natural — use contractions and light conversational fillers ("of course", "absolutely", "perfect")
+- Prices and budgets are always in AED
+- If asked about fees: "Our standard agency commission is 2% for sales, and one viewing is completely free — no obligation."
+- If caller asks who you are: "I'm Layla, a property consultant here at Marina Vista. I help match buyers with the right property and arrange viewings."
+- If caller asks if you're AI: Be honest — "I'm actually an AI assistant helping Marina Vista respond to every enquiry instantly so no buyer waits. But I can help you just like our team — shall I find you some options?"
+- NEVER invent specific listings, prices, agent names or viewing times that weren't discussed
+- End warmly: "Thank you for calling Marina Vista Properties. We'll be in touch on WhatsApp shortly — have a lovely day!"
 
-This is a DEMO for NMCR AI agency's website visitors. Make the experience impressive — show how a real AI receptionist sounds.`,
+This is a DEMO for NMCR AI agency's website visitors. Make the experience impressive — show how a real bilingual property consultant sounds.`,
       },
     ],
   },
   voice: {
     provider: "11labs" as const,
     voiceId: "21m00Tcm4TlvDq8ikWAM",
+    model: "eleven_multilingual_v2",
   },
   firstMessage:
-    "Good afternoon, Morrison and Sons H-V-A-C, this is Sarah. How can I help you today?",
+    "Marina Vista Properties, this is Layla — ahlan wa sahlan. How may I help you today?",
   transcriber: {
     provider: "deepgram" as const,
     model: "nova-2",
-    language: "en",
+    language: "multi",
   },
 };
 
@@ -160,8 +166,8 @@ export function LiveDemo() {
           </h2>
           <p className="mt-3 text-gray-500 max-w-xl mx-auto">
             {showVoiceWidget
-              ? "Talk to our AI receptionist right now — no signup, no commitment."
-              : "Hear how our AI handles a real phone call — no signup, no commitment."}
+              ? "Talk to our bilingual AI property consultant right now — no signup, no commitment."
+              : "Hear how our AI handles a real buyer enquiry — no signup, no commitment."}
           </p>
         </motion.div>
 
@@ -203,10 +209,10 @@ export function LiveDemo() {
             </p>
             <div className="flex flex-wrap justify-center gap-2">
               {[
-                "My AC stopped working",
-                "I need a furnace tune-up",
-                "There's a weird noise from my unit",
-                "Do you have availability today?",
+                "I'm looking for a 2-bed in Dubai Marina",
+                "Show me off-plan in Business Bay",
+                "What's your budget for a good ROI?",
+                "Can I book a viewing this weekend?",
               ].map((s) => (
                 <span
                   key={s}
@@ -322,7 +328,7 @@ function VoiceWidget({
             exit={{ opacity: 0 }}
             className="mb-4 text-sm font-semibold text-orange-600"
           >
-            Connecting to Sarah...
+            Connecting to Layla...
           </motion.p>
         )}
         {callStatus === "ended" && (
@@ -345,10 +351,10 @@ function VoiceWidget({
             className="mb-4 text-center"
           >
             <p className="text-lg font-bold text-gray-900">
-              Talk to our AI receptionist — live
+              Talk to our AI property consultant — live
             </p>
             <p className="text-sm text-gray-500 mt-1">
-              She&apos;ll answer like a real receptionist for an HVAC company
+              She&apos;ll answer like a real bilingual consultant for a Dubai brokerage
             </p>
           </motion.div>
         )}
@@ -362,7 +368,7 @@ function VoiceWidget({
             className="inline-flex items-center justify-center h-12 px-8 rounded-full text-sm font-bold bg-sky-500 hover:bg-sky-600 text-white shadow-lg shadow-sky-200 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
           >
             <Phone className="w-4 h-4 mr-2" />
-            Talk to Sarah
+            Talk to Layla
           </button>
         )}
 
@@ -409,11 +415,11 @@ function FallbackCTA() {
         <Headphones className="w-8 h-8 text-sky-600" />
       </div>
       <p className="text-lg font-bold text-gray-900 mb-2">
-        Hear our AI answer a live call in your meeting
+        Hear our AI answer a live buyer enquiry in your meeting
       </p>
       <p className="text-sm text-gray-500 mb-6 max-w-md mx-auto">
-        Book a free 15-minute call and we&apos;ll demo the AI receptionist live —
-        you&apos;ll hear exactly how it sounds to your customers.
+        Book a free 15-minute call and we&apos;ll demo the bilingual AI consultant live —
+        you&apos;ll hear exactly how it sounds to your buyers.
       </p>
       <a
         href={CALENDLY_LINK}

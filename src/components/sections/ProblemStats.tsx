@@ -9,28 +9,28 @@ import { useCountUp } from "@/hooks/useCountUp";
 const stats = [
   {
     icon: PhoneMissed,
-    value: 62,
+    value: 5,
     prefix: "",
-    suffix: "%",
-    label: "of home-services calls go unanswered",
+    suffix: " min",
+    label: "and a portal lead is 10x less likely to convert",
     color: "text-red-500",
     bg: "bg-red-50",
   },
   {
     icon: DollarSign,
-    value: 1200,
-    prefix: "$",
-    suffix: "+",
-    label: "average revenue lost per missed call",
+    value: 40,
+    prefix: "AED ",
+    suffix: "k+",
+    label: "average commission lost on one missed deal",
     color: "text-orange-500",
     bg: "bg-orange-50",
   },
   {
     icon: PhoneOff,
-    value: 85,
+    value: 78,
     prefix: "",
     suffix: "%",
-    label: "of callers won't call back a second time",
+    label: "of buyers transact with the first agent who replies",
     color: "text-red-500",
     bg: "bg-red-50",
   },
@@ -40,7 +40,7 @@ const stats = [
     prefix: "",
     suffix: "",
     staticText: "1st",
-    label: "business to answer wins the job — every time",
+    label: "broker to respond wins the viewing — every time",
     color: "text-green-600",
     bg: "bg-green-50",
   },
@@ -74,11 +74,11 @@ export function ProblemStats() {
           transition={defaultTransition}
         >
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
-            Your phone is ringing. Nobody&apos;s picking up.
+            Your leads are pouring in. Nobody&apos;s replying fast enough.
           </h2>
           <p className="mt-3 text-gray-500 max-w-xl mx-auto">
-            While you&apos;re on a job site, your next big customer is leaving a voicemail — and
-            calling your competitor.
+            While you&apos;re showing a property, your next buyer is filling out an enquiry on
+            Property Finder — and the broker who replies first books the viewing.
           </p>
         </motion.div>
 

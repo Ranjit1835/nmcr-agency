@@ -3,18 +3,17 @@
 import { Phone, Zap, Bot, Globe, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { fadeUp, staggerContainer, defaultTransition, viewportOnce } from "@/lib/motion";
-
-const CALENDLY_LINK = "https://calendly.com/ranjitperumala/30min";
+import { CALENDLY_LINK, WHATSAPP_LINK } from "@/lib/config";
 
 const services = [
   {
     icon: Phone,
     iconBg: "bg-sky-50",
     iconColor: "text-sky-600",
-    title: "AI Voice Receptionist & Missed-Call Recovery",
+    title: "AI Lead Qualifier — Voice & WhatsApp",
     description:
-      "Your phone never goes to voicemail again. Our AI answers 24/7, books appointments on your calendar, and texts back every missed caller — instantly.",
-    pricing: "Starting at $297/mo",
+      "Every call and WhatsApp enquiry answered in seconds, 24/7, in English & Arabic. The AI qualifies budget, area and timeline, then books the viewing on your calendar.",
+    pricing: "From AED 1,900/mo",
     cta: "Book a Free Audit",
     ctaLink: CALENDLY_LINK,
     highlight: true,
@@ -23,10 +22,10 @@ const services = [
     icon: Zap,
     iconBg: "bg-amber-50",
     iconColor: "text-amber-600",
-    title: "Lead Capture & Follow-Up Automation",
+    title: "Instant Portal-Lead Response",
     description:
-      "Every web form, missed call, and inquiry gets an instant AI follow-up. Leads go straight into your CRM with zero manual work.",
-    pricing: "Included with AI Receptionist plans",
+      "Every Property Finder, Bayut and Dubizzle lead gets an instant AI reply and follow-up. Leads flow straight into your CRM — no more racing to the inbox between viewings.",
+    pricing: "Included with AI Agent plans",
     cta: "Book a Call",
     ctaLink: CALENDLY_LINK,
     highlight: false,
@@ -37,8 +36,8 @@ const services = [
     iconColor: "text-purple-600",
     title: "Custom AI Agents",
     description:
-      "Need something beyond the standard playbook? We build custom AI workflows tailored to your specific business operations and team.",
-    pricing: "Custom scoping",
+      "Off-plan payment-plan calculators, listing lookups, tenant renewals — we build custom AI workflows tailored to how your brokerage actually operates.",
+    pricing: "From AED 12,000 build",
     cta: "Let's Talk",
     ctaLink: CALENDLY_LINK,
     highlight: false,
@@ -47,10 +46,10 @@ const services = [
     icon: Globe,
     iconBg: "bg-green-50",
     iconColor: "text-green-600",
-    title: "Website Design",
+    title: "Brokerage Website Design",
     description:
-      "Clean, professional, fast-loading website built to convert visitors into booked jobs. Mobile-first. Done-for-you. Fast turnaround.",
-    pricing: "$500 flat",
+      "Clean, fast, bilingual (EN/AR) website with live listings built to turn visitors into booked viewings. Mobile-first. Done-for-you. Fast turnaround.",
+    pricing: "AED 3,500 flat",
     cta: "Get Started",
     ctaLink: CALENDLY_LINK,
     highlight: false,
@@ -70,10 +69,10 @@ export function Services() {
           transition={defaultTransition}
         >
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
-            Done-for-you AI that pays for itself
+            Done-for-you AI that pays for itself in one deal
           </h2>
           <p className="mt-3 text-gray-500 max-w-xl mx-auto">
-            We handle everything — setup, tuning, and ongoing support. You just answer more doors.
+            We handle everything — setup, tuning, and ongoing support. You just close more viewings.
           </p>
         </motion.div>
 
@@ -122,6 +121,27 @@ export function Services() {
             </motion.div>
           ))}
         </motion.div>
+
+        {/* WhatsApp near pricing — Gulf buyers prefer direct contact before deciding */}
+        <motion.p
+          className="mt-8 text-center text-sm text-gray-500"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          transition={defaultTransition}
+        >
+          Prefer to talk first?{" "}
+          <a
+            href={WHATSAPP_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-green-600 hover:text-green-700 underline underline-offset-2"
+          >
+            Message us on WhatsApp for a quick quote
+          </a>
+          {" "}— أهلاً وسهلاً.
+        </motion.p>
       </div>
     </section>
   );

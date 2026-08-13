@@ -1,6 +1,5 @@
 import { Phone } from "lucide-react";
-
-const CONTACT_EMAIL = "perumala@nmcragency.com";
+import { CONTACT_EMAIL } from "@/lib/config";
 
 export function Footer() {
   return (

@@ -4,8 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-
-const CALENDLY_LINK = "https://calendly.com/ranjitperumala/30min";
+import { CALENDLY_LINK } from "@/lib/config";
 
 const navLinks = [
   { label: "Services", href: "#services" },
@@ -150,7 +149,7 @@ export function Navbar() {
                 scrolled ? "h-8" : "h-9"
               )}
             >
-              Free Missed-Call Audit
+              Free Lead Audit
             </a>
           </div>
 
@@ -220,7 +219,7 @@ export function Navbar() {
                 rel="noopener noreferrer"
                 className="block w-full mt-3 text-center rounded-lg px-5 py-2.5 text-sm font-semibold bg-orange-500 hover:bg-orange-600 text-white shadow-md shadow-orange-200 transition-all"
               >
-                Free Missed-Call Audit
+                Free Lead Audit
               </motion.a>
             </div>
           </motion.div>

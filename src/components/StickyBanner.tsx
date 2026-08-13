@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { X, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-
-const CALENDLY_LINK = "https://calendly.com/ranjitperumala/30min";
+import { CALENDLY_LINK } from "@/lib/config";
 
 export function StickyBanner() {
   const [visible, setVisible] = useState(true);
@@ -21,7 +20,7 @@ export function StickyBanner() {
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-center gap-3 text-sm relative">
             <span className="font-medium">
-              Limited beta: <strong>5 spots</strong> at founder pricing
+              Limited beta: <strong>5 UAE brokerages</strong> at founder pricing
             </span>
             <a
               href={CALENDLY_LINK}

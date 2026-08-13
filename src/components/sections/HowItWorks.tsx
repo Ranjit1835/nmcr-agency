@@ -10,27 +10,27 @@ const steps = [
     icon: Search,
     iconBg: "bg-sky-50",
     iconColor: "text-sky-600",
-    title: "Free audit of your missed calls",
+    title: "Free audit of your lead response",
     description:
-      "We analyze your current call volume, missed-call rate, and lost revenue. You see the exact dollar amount you're leaving on the table — no guesswork.",
+      "We send a test enquiry to your Property Finder & Bayut listings and time your reply. You see exactly how many leads slip through — and the commission that's walking out the door.",
   },
   {
     step: "02",
     icon: Wrench,
     iconBg: "bg-amber-50",
     iconColor: "text-amber-600",
-    title: "We build & tune your AI agent",
+    title: "We build & tune your bilingual AI agent",
     description:
-      "We set up your AI receptionist, train it on your services and scheduling, and test it until it sounds like your best front-desk person. Done-for-you, zero hassle.",
+      "We set up your AI agent in English & Arabic, train it on your listings, areas and viewing calendar, and test it until it qualifies buyers like your best agent. Done-for-you, zero hassle.",
   },
   {
     step: "03",
     icon: Rocket,
     iconBg: "bg-green-50",
     iconColor: "text-green-600",
-    title: "You stop losing jobs",
+    title: "You stop losing deals",
     description:
-      "Your phone gets answered 24/7. Missed callers get texted back instantly. Appointments land on your calendar. You measure the results — not our promises.",
+      "Every call and WhatsApp enquiry gets answered in seconds, 24/7. Buyers get qualified, viewings land on your calendar, and everything syncs to your CRM. You measure the results — not our promises.",
   },
 ];
 
