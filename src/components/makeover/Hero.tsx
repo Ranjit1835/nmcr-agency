@@ -121,7 +121,7 @@ export function Hero() {
             transition={defaultTransition}
             className="mt-6 flex flex-wrap gap-x-5 gap-y-2 justify-center lg:justify-start text-sm text-gray-500"
           >
-            {["No passwords needed", "Copy-paste ready content", "Revisions included"].map((t) => (
+            {["We update it for you", "Copy-paste ready content", "Revisions included"].map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <Check className="w-4 h-4 text-green-500" /> {t}
               </li>

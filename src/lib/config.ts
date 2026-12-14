@@ -86,7 +86,7 @@ export const PRICING: Record<Region, Plan[]> = {
   global: [
     {
       id: "linkedin-global",
-      name: "LinkedIn Makeover",
+      name: "LinkedIn + Indeed Makeover",
       tagline: "Stand out to recruiters worldwide",
       price: "$39.99",
       delivery: "Delivered in 3 working days",
@@ -96,6 +96,7 @@ export const PRICING: Record<Region, Plan[]> = {
         "Skills & keywords for your target market",
         "Custom banner image",
         "Open-to-Work & recruiter visibility settings",
+        "Indeed profile updated for your target roles",
         "1 revision round",
       ],
     },
@@ -108,7 +109,7 @@ export const PRICING: Record<Region, Plan[]> = {
       delivery: "Delivered in 4 working days",
       popular: true,
       features: [
-        "Everything in the LinkedIn Makeover",
+        "Everything in the LinkedIn + Indeed Makeover",
         "ATS-friendly resume in the format your target country expects",
         "Consistent positioning across LinkedIn and resume",
         "30-min call to understand your goals",
@@ -118,12 +119,11 @@ export const PRICING: Record<Region, Plan[]> = {
     {
       id: "full-global",
       name: "Complete Job Kit",
-      tagline: "LinkedIn, resume, Naukri & cover letter",
+      tagline: "LinkedIn, Indeed, resume & cover letter",
       price: "$99",
       delivery: "Delivered in 5 working days",
       features: [
         "Everything in LinkedIn + Resume",
-        "Naukri profile makeover (for India-based roles)",
         "Reusable cover-letter template for your role",
         "2 revision rounds",
       ],

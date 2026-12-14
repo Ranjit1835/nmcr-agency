@@ -206,7 +206,7 @@ export function Pricing() {
         </div>
         {region === "global" && (
           <p className="text-center text-sm text-gray-500 mt-8">
-            Naukri is India-focused, so global plans centre on LinkedIn and your resume.
+            Naukri is India-focused, so global plans cover LinkedIn and Indeed.
           </p>
         )}
         {region === "global" && (
@@ -216,7 +216,7 @@ export function Pricing() {
                 Bulk packs for institutes &amp; bootcamps
               </h3>
               <p className="text-gray-600">
-                LinkedIn makeovers for your whole batch, for training institutes, bootcamps and universities in the
+                LinkedIn and Indeed makeovers for your whole batch, for training institutes, bootcamps and universities in the
                 US, UK, Australia, Canada and the Gulf. The bigger the pack, the less you pay per profile.
               </p>
             </div>
@@ -273,14 +273,14 @@ const steps = [
   { icon: MessageCircle, title: "Message us", text: "Send your current resume and LinkedIn / Naukri profile links on WhatsApp, plus the role you're targeting." },
   { icon: ClipboardCheck, title: "We audit", text: "We check your profiles against what recruiters search for in your role and tell you what's holding you back." },
   { icon: PenLine, title: "We rewrite", text: "You get copy-paste ready content for every section — headline, summary, experience, skills and more." },
-  { icon: Rocket, title: "You go live", text: "Paste it in (or update it together on a short call), ask for revisions, and start getting found." },
+  { icon: Rocket, title: "You go live", text: "We update your profile for you, then you reset your password. Ask for revisions and start getting found." },
 ];
 
 export function HowItWorks() {
   return (
     <section id="how-it-works" className="py-20 sm:py-28 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHead eyebrow="How it works" title="Four steps. A few days. No passwords." />
+        <SectionHead eyebrow="How it works" title="Four steps. A few days." />
         <motion.div
           className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
           variants={staggerContainer}
@@ -366,8 +366,8 @@ export function AutoApply() {
 
 const faqs = [
   {
-    q: "Do I need to share my LinkedIn or Naukri password?",
-    a: "No. We send you ready-to-paste content for every section. If you'd like help updating it, we can do it together on a short screen-share call.",
+    q: "Do I need to share my LinkedIn or Naukri login?",
+    a: "Yes. We log in and update your profile for you, so you don't have to paste anything. Once we've finished, please reset your password. This is part of our compliance process and keeps your account secure.",
   },
   {
     q: "How long does it take?",
@@ -383,7 +383,7 @@ const faqs = [
   },
   {
     q: "I'm outside India. Which plan should I pick?",
-    a: "Choose Global pricing. Those plans focus on LinkedIn and an ATS resume formatted for the country you're applying in. Add Naukri only if you're also targeting jobs in India.",
+    a: "Choose Global pricing. Global plans cover LinkedIn and Indeed, and the resume plans add an ATS resume formatted for the country you're applying in.",
   },
   {
     q: "How do I pay?",
@@ -454,7 +454,7 @@ export function Footer() {
         </div>
       </div>
       <p className="mt-8 pt-6 border-t border-gray-800 text-center text-xs text-gray-500">
-        &copy; {new Date().getFullYear()} NMCR Tech. LinkedIn and Naukri are trademarks of their respective owners; we are
+        &copy; {new Date().getFullYear()} NMCR Tech. LinkedIn, Naukri and Indeed are trademarks of their respective owners; we are
         not affiliated with them.
       </p>
     </footer>
