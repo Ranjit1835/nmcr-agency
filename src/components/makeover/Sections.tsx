@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { fadeUp, staggerContainer, defaultTransition, viewportOnce } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-import { PRICING, type Region, WHATSAPP_LINK, WAITLIST_LINK, waLink, CONTACT_EMAIL } from "@/lib/config";
+import { PRICING, BULK_PACKS, type Region, WHATSAPP_LINK, WAITLIST_LINK, waLink, CONTACT_EMAIL } from "@/lib/config";
 import { Logo } from "@/components/Navbar";
 
 function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
@@ -208,6 +208,59 @@ export function Pricing() {
           <p className="text-center text-sm text-gray-500 mt-8">
             Naukri is India-focused, so global plans centre on LinkedIn and your resume.
           </p>
+        )}
+        {region === "global" && (
+          <div className="mt-16">
+            <div className="text-center max-w-2xl mx-auto mb-8">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight mb-3">
+                Bulk packs for institutes &amp; bootcamps
+              </h3>
+              <p className="text-gray-600">
+                LinkedIn makeovers for your whole batch, for training institutes, bootcamps and universities in the
+                US, UK, Australia, Canada and the Gulf. The bigger the pack, the less you pay per profile.
+              </p>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+              {BULK_PACKS.map((b) => (
+                <motion.div
+                  key={b.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={defaultTransition}
+                  className={cn(
+                    "relative rounded-2xl bg-white p-6 flex flex-col",
+                    b.popular ? "border-2 border-sky-500 shadow-xl shadow-sky-100" : "border border-gray-200 shadow-sm"
+                  )}
+                >
+                  {b.popular && (
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-sky-600 text-white text-xs font-bold">
+                      Most Popular
+                    </span>
+                  )}
+                  <h4 className="text-lg font-bold text-gray-900">{b.name}</h4>
+                  <p className="text-sm text-gray-500 mt-1 mb-4">{b.profiles} profiles</p>
+                  <span className="text-3xl font-extrabold text-gray-900">{b.price}</span>
+                  <p className="text-xs text-gray-500 mt-1 mb-6">About {b.perProfile} per profile</p>
+                  <a
+                    href={waLink(`Hi NMCR Tech — I'd like the ${b.name} bulk pack (${b.profiles} profiles, ${b.price}).`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
+                      "mt-auto inline-flex items-center justify-center h-11 rounded-lg font-bold transition-all hover:-translate-y-0.5",
+                      b.popular
+                        ? "bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-200"
+                        : "bg-gray-900 hover:bg-gray-800 text-white"
+                    )}
+                  >
+                    Get Started
+                  </a>
+                </motion.div>
+              ))}
+            </div>
+            <p className="text-center text-sm text-gray-500 mt-6">
+              Single profiles are $39.99 each.
+            </p>
+          </div>
         )}
       </div>
     </section>

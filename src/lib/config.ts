@@ -87,7 +87,7 @@ export const PRICING: Record<Region, Plan[]> = {
       id: "linkedin-global",
       name: "LinkedIn Makeover",
       tagline: "Stand out to recruiters worldwide",
-      price: "$39",
+      price: "$39.99",
       delivery: "Delivered in 3 working days",
       features: [
         "Headline & About section rewritten",
@@ -129,3 +129,20 @@ export const PRICING: Record<Region, Plan[]> = {
     },
   ],
 };
+
+// ---- BULK PACKS (global B2B: institutes, bootcamps, universities) ----
+export type BulkPack = {
+  id: string;
+  name: string;
+  profiles: number;
+  price: string;
+  perProfile: string;
+  popular?: boolean;
+};
+
+export const BULK_PACKS: BulkPack[] = [
+  { id: "starter", name: "Starter", profiles: 10, price: "$399", perProfile: "$39.90" },
+  { id: "batch", name: "Batch", profiles: 25, price: "$799", perProfile: "$31.96", popular: true },
+  { id: "cohort", name: "Cohort", profiles: 50, price: "$1,399", perProfile: "$27.98" },
+  { id: "partner", name: "Partner", profiles: 100, price: "$2,499", perProfile: "$24.99" },
+];
