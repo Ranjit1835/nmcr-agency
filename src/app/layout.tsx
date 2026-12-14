@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
-import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
 
 const inter = Inter({
@@ -10,26 +9,25 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "NMCR AI Agency | Bilingual AI Agents for Real Estate Brokers | UAE & GCC",
+  title: "NMCR Tech | LinkedIn & Naukri Profile Makeovers | India & Global",
   description:
-    "Your AI agent answers every call and WhatsApp enquiry 24/7 in English & Arabic, qualifies buyers, and books viewings for real estate brokerages across the UAE, KSA and the GCC. Free lead-response audit.",
+    "Get found by recruiters. We rewrite your LinkedIn and Naukri profiles with the keywords, headline and story recruiters search for. Indian and global pricing. Auto-Apply system coming soon.",
   keywords:
-    "real estate AI Dubai, AI agent for brokers, Property Finder lead response, Bayut lead automation, bilingual AI receptionist UAE, WhatsApp lead qualification, real estate lead automation GCC",
-  authors: [{ name: "NMCR AI Agency" }],
+    "LinkedIn profile makeover, Naukri profile optimization, LinkedIn optimization India, Naukri resume headline, ATS resume, job search help, freshers",
+  authors: [{ name: "NMCR Tech" }],
   openGraph: {
     type: "website",
-    siteName: "NMCR AI Agency",
-    title: "NMCR AI Agency | Bilingual AI Agents for Real Estate Brokers",
+    siteName: "NMCR Tech",
+    title: "NMCR Tech | LinkedIn & Naukri Profile Makeovers",
     description:
-      "Stop losing AED 40,000 commissions to slow replies. Your AI agent answers every call and WhatsApp lead 24/7 — in English & Arabic — and books the viewing before another broker can.",
+      "Recruiters search before they call. We make sure they find you — LinkedIn and Naukri makeovers for India and worldwide.",
     url: "https://nmcragency.com",
-    locale: "en_AE",
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NMCR AI Agency | Bilingual AI Agents for Real Estate Brokers",
-    description:
-      "Stop losing commissions to slow replies. Your AI agent answers every call & WhatsApp lead 24/7 in English & Arabic.",
+    title: "NMCR Tech | LinkedIn & Naukri Profile Makeovers",
+    description: "Recruiters search before they call. Make sure they find you.",
   },
   robots: "index, follow",
 };
@@ -42,7 +40,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
-        <LanguageProvider>{children}</LanguageProvider>
+        {children}
         <Analytics />
       </body>
     </html>

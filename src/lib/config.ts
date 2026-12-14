@@ -1,14 +1,131 @@
-// Central contact + brand config. Swap these once and the whole site updates.
+// Central contact + pricing config. Change values here and the whole site updates.
 
+export const BRAND = "NMCR Tech";
 export const CALENDLY_LINK = "https://calendly.com/ranjitperumala/30min";
 export const CONTACT_EMAIL = "perumala@nmcragency.com";
 
-// WhatsApp is the primary conversion channel in the Gulf.
-// Set NEXT_PUBLIC_WHATSAPP_NUMBER (international format, digits only, no "+").
+// Set NEXT_PUBLIC_WHATSAPP_NUMBER in Vercel (international format, digits only, no "+").
 export const WHATSAPP_NUMBER =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "971500000000";
-export const WHATSAPP_MESSAGE =
-  "Hi NMCR AI — I'd like a free lead-response audit for my brokerage.";
-export const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  WHATSAPP_MESSAGE
-)}`;
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "910000000000";
+
+export function waLink(message: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+export const WHATSAPP_LINK = waLink(
+  "Hi NMCR Tech — I'd like a LinkedIn / Naukri profile makeover."
+);
+export const WAITLIST_LINK = waLink(
+  "Hi NMCR Tech — please add me to the Auto-Apply waitlist."
+);
+
+export type Region = "india" | "global";
+
+export type Plan = {
+  id: string;
+  name: string;
+  tagline: string;
+  price: string;
+  was?: string;
+  delivery: string;
+  features: string[];
+  popular?: boolean;
+};
+
+// ---- PRICING (edit freely) ----
+export const PRICING: Record<Region, Plan[]> = {
+  india: [
+    {
+      id: "naukri",
+      name: "Naukri Makeover",
+      tagline: "Get found in recruiter searches on Naukri",
+      price: "₹999",
+      delivery: "Delivered in 2 working days",
+      features: [
+        "Keyword-rich resume headline",
+        "Profile summary rewritten for your target role",
+        "Key skills ordered to match recruiter searches",
+        "Employment & project descriptions polished",
+        "Desired-role, location & notice-period settings checked",
+        "1 revision round",
+      ],
+    },
+    {
+      id: "combo",
+      name: "LinkedIn + Naukri Combo",
+      tagline: "Both profiles, one consistent story",
+      price: "₹1,999",
+      was: "₹2,498",
+      delivery: "Delivered in 3 working days",
+      popular: true,
+      features: [
+        "Everything in the LinkedIn and Naukri makeovers",
+        "ATS-friendly resume refresh to match both profiles",
+        "One positioning for your target role across all three",
+        "30-min call to understand your goals",
+        "2 revision rounds",
+      ],
+    },
+    {
+      id: "linkedin",
+      name: "LinkedIn Makeover",
+      tagline: "A profile recruiters stop scrolling for",
+      price: "₹1,499",
+      delivery: "Delivered in 3 working days",
+      features: [
+        "Headline & About section rewritten",
+        "Experience bullets with impact, not duties",
+        "Skills & keywords for your target role",
+        "Custom banner image",
+        "Open-to-Work & recruiter visibility settings",
+        "1 revision round",
+      ],
+    },
+  ],
+  global: [
+    {
+      id: "linkedin-global",
+      name: "LinkedIn Makeover",
+      tagline: "Stand out to recruiters worldwide",
+      price: "$39",
+      delivery: "Delivered in 3 working days",
+      features: [
+        "Headline & About section rewritten",
+        "Experience bullets with measurable impact",
+        "Skills & keywords for your target market",
+        "Custom banner image",
+        "Open-to-Work & recruiter visibility settings",
+        "1 revision round",
+      ],
+    },
+    {
+      id: "pro-global",
+      name: "LinkedIn + Resume",
+      tagline: "Job-ready for US, UK, EU, Gulf & remote roles",
+      price: "$69",
+      was: "$89",
+      delivery: "Delivered in 4 working days",
+      popular: true,
+      features: [
+        "Everything in the LinkedIn Makeover",
+        "ATS-friendly resume in the format your target country expects",
+        "Consistent positioning across LinkedIn and resume",
+        "30-min call to understand your goals",
+        "2 revision rounds",
+      ],
+    },
+    {
+      id: "full-global",
+      name: "Complete Job Kit",
+      tagline: "LinkedIn, resume, Naukri & cover letter",
+      price: "$99",
+      delivery: "Delivered in 5 working days",
+      features: [
+        "Everything in LinkedIn + Resume",
+        "Naukri profile makeover (for India-based roles)",
+        "Reusable cover-letter template for your role",
+        "2 revision rounds",
+      ],
+    },
+  ],
+};
