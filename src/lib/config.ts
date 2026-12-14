@@ -5,8 +5,9 @@ export const CALENDLY_LINK = "https://calendly.com/ranjitperumala/30min";
 export const CONTACT_EMAIL = "perumala@nmcragency.com";
 
 // Set NEXT_PUBLIC_WHATSAPP_NUMBER in Vercel (international format, digits only, no "+").
+// Non-digits (spaces, "+", hidden characters) are stripped so a pasted number still works.
 export const WHATSAPP_NUMBER =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "910000000000";
+  (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "") || "919556309349";
 
 export function waLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
